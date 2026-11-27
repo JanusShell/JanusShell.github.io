@@ -1,10 +1,543 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>JanusShell</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janus Team | WebShell Bypass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #050508;
+            --secondary-bg: #0a0a10;
+            --accent-blue: #0088ff;
+            --accent-glow: rgba(0, 136, 255, 0.5);
+            --text-main: #f0f0f5;
+            --text-muted: #8a8a9a;
+            --border-color: #1a1a24;
+            --card-bg: rgba(14, 14, 22, 0.75);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% -10%, rgba(0, 136, 255, 0.12) 0%, transparent 60%),
+                linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            background-position: center top, center center, center center;
+        }
+
+        header {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(5,5,8,0.95) 0%, rgba(5,5,8,0) 100%);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 14px;
+            filter: drop-shadow(0 0 15px rgba(0, 136, 255, 0.25));
+            transition: transform 0.3s ease, filter 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .brand:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 20px rgba(0, 136, 255, 0.45));
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 6px;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            letter-spacing: 8px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            border: 1px solid var(--border-color);
+            padding: 7px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff66;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 160px 20px 60px;
+            position: relative;
+        }
+
+        .hero-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            border: 1px solid rgba(0, 136, 255, 0.5);
+            padding: 6px 18px;
+            border-radius: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            background: rgba(0, 136, 255, 0.05);
+            box-shadow: 0 0 25px rgba(0, 136, 255, 0.08);
+        }
+
+        .hero h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 20%, #7a7a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 span {
+            color: var(--accent-blue);
+            -webkit-text-fill-color: var(--accent-blue);
+            text-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .blur-wrapper {
+            position: relative;
+            max-width: 680px;
+            width: 100%;
+            margin-bottom: 50px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .blur-content {
+            filter: blur(8px);
+            user-select: none;
+            pointer-events: none;
+            transition: filter 0.3s ease;
+        }
+
+        .blur-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            padding: 20px;
+            background: rgba(0, 136, 255, 0.03);
+            border-left: 2px solid var(--accent-blue);
+        }
+
+        .blur-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(5,5,8,0.4) 100%);
+            pointer-events: none;
+        }
+
+        .showcase-container {
+            width: 100%;
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .showcase-frame {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.7),
+                0 0 0 1px rgba(255,255,255,0.03) inset;
+            overflow: hidden;
+        }
+
+        .frame-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        .frame-title {
+            margin-left: auto;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .image-area {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #020205;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fm-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 6px;
+            filter: blur(12px) brightness(0.3) saturate(0.5);
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 136, 255, 0.05) 0%, rgba(5, 5, 8, 0.7) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        .coming-soon-big {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.3),
+                0 0 60px var(--accent-glow),
+                0 0 100px var(--accent-glow);
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: 3;
+            text-align: center;
+            line-height: 1;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.3), 0 0 60px var(--accent-glow), 0 0 100px var(--accent-glow); }
+            to { text-shadow: 0 0 30px rgba(255,255,255,0.6), 0 0 80px var(--accent-glow), 0 0 140px var(--accent-glow); }
+        }
+
+        .coming-soon-sub {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+            z-index: 3;
+            margin-top: 10px;
+        }
+
+        .hidden-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 95, 86, 0.9);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            z-index: 4;
+            box-shadow: 0 0 15px rgba(255, 95, 86, 0.4);
+        }
+
+        .telegram-section {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            text-align: center;
+        }
+
+        .telegram-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 50px 30px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .telegram-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+        }
+
+        .team-highlight {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: #fff;
+            letter-spacing: 10px;
+            display: block;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255,255,255,0.15);
+            text-transform: uppercase;
+        }
+
+        .telegram-box p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            background: linear-gradient(135deg, rgba(0, 136, 255, 0.15), rgba(0, 136, 255, 0.05));
+            border: 1px solid rgba(0, 136, 255, 0.5);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            padding: 18px 45px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 136, 255, 0.1);
+        }
+
+        .telegram-btn:hover {
+            background: var(--accent-blue);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 136, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .telegram-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+            transition: transform 0.3s;
+        }
+
+        .telegram-btn:hover svg {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        footer {
+            width: 100%;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            background: var(--secondary-bg);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        footer span {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .nav-status { display: none; }
+            .brand img { width: 55px; height: 55px; }
+            .brand-text h1 { font-size: 1.2rem; letter-spacing: 4px; }
+            .brand-text span { font-size: 0.65rem; letter-spacing: 6px; }
+            .hero { padding-top: 140px; }
+            .hero h2 { font-size: 2.2rem; }
+            .coming-soon-big { font-size: 2.5rem; letter-spacing: 8px; }
+            .coming-soon-sub { font-size: 0.9rem; letter-spacing: 5px; }
+            .team-highlight { font-size: 1.6rem; letter-spacing: 5px; }
+            .telegram-btn { padding: 14px 25px; font-size: 0.9rem; letter-spacing: 2px; }
+        }
+
+        @media (max-width: 480px) {
+            .brand img { width: 45px; height: 45px; }
+            .brand-text h1 { font-size: 1rem; letter-spacing: 3px; }
+            .brand-text span { font-size: 0.55rem; letter-spacing: 5px; }
+            .coming-soon-big { font-size: 1.8rem; letter-spacing: 5px; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to JanusShell</h1>
-    <p>Official Website</p>
+
+    <header>
+        <div class="brand">
+            <img src="file_00000000203c822fa9b3552aef452668.png" alt="Janus Logo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'70\' height=\'70\' viewBox=\'0 0 100 100\'><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'%230088ff\' font-family=\'Arial\' font-size=\'30\'>J</text></svg>'">
+            <div class="brand-text">
+                <h1>JANUS</h1>
+                <span>TEAM</span>
+            </div>
+        </div>
+        <div class="nav-status">
+            <div class="status-dot"></div>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">UNDER DEVELOPMENT</div>
+        <h2>WEBSHELL PHP <span>BYPASS</span></h2>
+        
+        <div class="blur-wrapper">
+            <div class="blur-content">
+                <p>
+                    An advanced Web Shell exploitation tool designed to bypass restricted file managers. 
+                    Gain unauthorized access, escalate privileges, and maintain full control with stealth and precision. 
+                    Full documentation and features will be revealed upon release.
+                </p>
+            </div>
+        </div>
+
+        <div class="showcase-container">
+            <div class="showcase-frame">
+                <div class="frame-header">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                    <div class="frame-title">root@target: ~/shell</div>
+                </div>
+                
+                <div class="image-area">
+                    <div class="hidden-badge">HIDDEN</div>
+
+                    <img src="file_000000003b44822fb8eac38305da7eb0.png" alt="WebShell Preview" class="fm-image" 
+                         onerror="this.style.display='none';">
+                    
+                    <div class="image-overlay">
+                        <div class="coming-soon-big">COMING SOON</div>
+                        <div class="coming-soon-sub">Stay Tuned</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="telegram-section">
+        <div class="telegram-box">
+            <span class="team-highlight">JANUS TEAM</span>
+            <p>Join our official Telegram channel for the release.</p>
+            
+            <a href="https://t.me/JanusShell" target="_blank" class="telegram-btn">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                COMING SOON
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span>JANUS TEAM</span>. ALL RIGHTS RESERVED.</p>
+    </footer>
+
 </body>
 </html>
